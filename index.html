@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ernest Commecy – L3 STAPS</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Subtle noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Ernest <span>Commecy</span></div>
+    <div class="header-tag">L3 STAPS · Management du Sport · Paris-Nanterre</div>
+  </header>
+
+  <div class="layout">
+    <nav>
+      <div class="nav-label">Portfolio</div>
+      <a href="presentation.html" target="contenu" class="active" onclick="setActive(this)">
+        <span class="icon">👤</span> Présentation
+      </a>
+      <a href="cv.html" target="contenu" onclick="setActive(this)">
+        <span class="icon">📄</span> CV
+      </a>
+      <a href="linkedin.html" target="contenu" onclick="setActive(this)">
+        <span class="icon">🔗</span> LinkedIn
+      </a>
+
+      <div class="nav-label">Avenir</div>
+      <a href="formations.html" target="contenu" onclick="setActive(this)">
+        <span class="icon">🎓</span> Formations après L3
+      </a>
+      <a href="debouches.html" target="contenu" onclick="setActive(this)">
+        <span class="icon">🏔️</span> Débouchés souhaités
+      </a>
+    </nav>
+
+    <div class="content-area">
+      <iframe name="contenu" src="presentation.html" title="Contenu principal"></iframe>
+    </div>
+  </div>
+
+  <script>
+    function setActive(el) {
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
